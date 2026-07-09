@@ -20,8 +20,19 @@ contracts in each project's local `AGENTS.md`.
 
 ## Privacy And Environment
 
-- Do not read, print, modify, or summarize `.env*` files.
-- Use `.env.example` only for variable names or example values.
+- Do not read, print, modify, or summarize real environment/config files that
+  may contain secrets, credentials, tokens, private keys, production endpoints,
+  or local-only settings.
+- Treat ignored config files as private. Use `.gitignore` and nested
+  `.gitignore` files as clues for private patterns such as `.env*`,
+  `config.yaml`, `config.yml`, `config.*.yaml`, `config.*.yml`, `secrets.*`,
+  and local override files.
+- Do not rely on `.gitignore` alone. If a config file is not clearly an
+  example, template, schema, or documented public config file, ask before
+  reading it.
+- Read only safe examples/templates for config shape and variable names, such
+  as `.env.example`, `config.example.yaml`, `config.template.yaml`,
+  `config.schema.yaml`, or documented sample config.
 - Do not expose secrets through public client-side environment variables.
 
 ## Commands And Verification
