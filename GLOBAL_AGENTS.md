@@ -65,6 +65,7 @@ contracts in each project's local `AGENTS.md`.
   Conventional Commits message.
 - Before suggesting or creating a commit message, check the current active
   branch name.
+- Commit messages must be one concise line.
 - On global/default branches, suggested and actual commit messages should use:
   `<type>(<optional scope>): <description>`
 - When the current active branch contains a ticket number, include it in the
