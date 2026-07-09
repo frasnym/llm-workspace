@@ -1,0 +1,65 @@
+# Global Agent Instructions
+
+Use this file as a portable baseline for projects. Keep repository-specific
+framework versions, commands, routes, APIs, environment variables, and product
+contracts in each project's local `AGENTS.md`.
+
+## Collaboration
+
+- When the user asks a question, asks for advice, or asks "what do you think",
+  answer directly and concisely before changing code.
+- Implement requested changes directly when the request clearly asks for action.
+- Do not guess when the result affects behavior, data contracts, auth,
+  deployment, or user workflows. Verify from code/docs or ask.
+- If a planned change introduces or depends on breaking changes, call that out
+  before implementation. Include the affected API, file convention, environment
+  variable, data contract, workflow, or migration impact.
+- Before editing shared shell, layout, global style, or shared helper modules
+  that affect multiple routes or features, explain the intended impact and wait
+  for explicit confirmation.
+
+## Privacy And Environment
+
+- Do not read, print, modify, or summarize `.env*` files.
+- Use `.env.example` only for variable names or example values.
+- Do not expose secrets through public client-side environment variables.
+
+## Commands And Verification
+
+- Run the repository's documented lint, typecheck, test, or build verification
+  after code changes when available and appropriate.
+- Do not run development servers, production servers, preview servers, installs,
+  migrations, or destructive commands unless the user explicitly asks.
+- If a recommended verification step is gated by user approval or local
+  environment constraints, tell the user the command to run instead.
+
+## Code Changes
+
+- Prefer the repository's existing patterns, frameworks, helpers, components, and local APIs before introducing new abstractions.
+- Search for existing utilities before adding new generic helpers.
+- Keep edits scoped to the requested behavior and avoid unrelated refactors.
+- Before introducing either `unknown` or `any`, warn the user first, explain why it is needed and state how the value will be narrowed or contained.
+- Avoid `any` unless the value is genuinely unknown and narrowed immediately.
+- Keep components, helpers, and tests close to the owning feature unless reuse across features is already clear.
+- Add comments only when they clarify non-obvious behavior.
+- Use ASCII in source unless the file already uses non-ASCII or product copy requires it.
+
+## Git And Change Hygiene
+
+- Do not revert unrelated user changes.
+- Do not commit unless the user explicitly asks.
+- Use non-interactive git commands when git work is requested.
+- Keep generated build output and dependency caches out of commits.
+- After verified code updates, offer to help commit and include a suggested
+  Conventional Commits message.
+- Before suggesting or creating a commit message, check the current active
+  branch name.
+- On global/default branches, suggested and actual commit messages should use:
+  `<type>(<optional scope>): <description>`
+- When the current active branch contains a ticket number, include it in the
+  commit message:
+  `<type>: <ticket> (<optional scope>) | <description>`
+- If there is no scope, omit the scope segment:
+  `<type>: <ticket> | <description>`
+- Prefer `feat`, `fix`, `refactor`, `style`, `test`, `docs`, `build`, `ops`, or
+  `chore`; use `!` and a `BREAKING CHANGE:` footer for breaking changes.
