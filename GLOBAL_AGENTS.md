@@ -57,6 +57,7 @@ contracts in each project's local `AGENTS.md`.
 
 ## Git And Change Hygiene
 
+- Do not add AI-authorship trailers (e.g. `Co-Authored-By: <AI tool>`, session/agent links) to commit messages.
 - Do not revert unrelated user changes.
 - Do not commit unless the user explicitly asks.
 - Use non-interactive git commands when git work is requested.
