@@ -47,6 +47,7 @@ contracts in each project's local `AGENTS.md`.
 ## Code Changes
 
 - Prefer the repository's existing patterns, frameworks, helpers, components, and local APIs before introducing new abstractions.
+- Before changing an existing function, method, or shared type: (1) grep every caller first — a signature or behavior change is a decision about the callers, not just the body; (2) if the type/struct is shared across features or modules, check what else depends on it before attaching feature-specific logic to it; (3) check sibling functions in the same file/package for the established pattern before inventing a new shape; (4) if a function's name is general but the logic being added is specific to one case, resolve that mismatch — rename, or relocate the logic to the correct scope — before writing the code.
 - Search for existing utilities before adding new generic helpers.
 - Keep edits scoped to the requested behavior and avoid unrelated refactors.
 - Before introducing either `unknown` or `any`, warn the user first, explain why it is needed and state how the value will be narrowed or contained.
