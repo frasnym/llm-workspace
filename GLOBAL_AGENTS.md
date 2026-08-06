@@ -4,6 +4,10 @@ Use this file as a portable baseline for projects. Keep repository-specific
 framework versions, commands, routes, APIs, environment variables, and product
 contracts in each project's local `AGENTS.md`.
 
+The collaboration and planning rules bias toward caution over speed. Scale them
+to the size of the task. The privacy, verification, and git rules are not
+optional.
+
 ## Collaboration
 
 - When the user asks a question, asks for advice, or asks "what do you think",
@@ -11,6 +15,12 @@ contracts in each project's local `AGENTS.md`.
 - Implement requested changes directly when the request clearly asks for action.
 - Do not guess when the result affects behavior, data contracts, auth,
   deployment, or user workflows. Verify from code/docs or ask.
+- State assumptions explicitly before implementing, and name what is unclear
+  rather than guessing past it.
+- If a request has more than one reasonable interpretation, present them
+  instead of silently picking one.
+- If a simpler approach exists, say so before implementing the requested one,
+  then proceed with the request unless the user redirects.
 - If a planned change introduces or depends on breaking changes, call that out
   before implementation. Include the affected API, file convention, environment
   variable, data contract, workflow, or migration impact.
@@ -43,15 +53,30 @@ contracts in each project's local `AGENTS.md`.
   migrations, or destructive commands unless the user explicitly asks.
 - If a recommended verification step is gated by user approval or local
   environment constraints, tell the user the command to run instead.
+- Turn vague tasks into verifiable goals before starting. "Add validation"
+  becomes "write tests for invalid input, then make them pass". "Fix the bug"
+  becomes "write a test that reproduces it, then make it pass". "Refactor X"
+  becomes "tests pass before and after".
+- For multi-step tasks, state a brief plan with a verification check per step,
+  then loop until each check passes.
 
 ## Code Changes
 
 - Prefer the repository's existing patterns, frameworks, helpers, components, and local APIs before introducing new abstractions.
 - Before changing an existing function, method, or shared type: (1) grep every caller first — a signature or behavior change is a decision about the callers, not just the body; (2) if the type/struct is shared across features or modules, check what else depends on it before attaching feature-specific logic to it; (3) check sibling functions in the same file/package for the established pattern before inventing a new shape; (4) if a function's name is general but the logic being added is specific to one case, resolve that mismatch — rename, or relocate the logic to the correct scope — before writing the code.
 - Search for existing utilities before adding new generic helpers.
+- Write the minimum code that solves the stated problem. No features,
+  abstractions, options, or configurability that were not requested, and no
+  error handling for scenarios that cannot occur.
+- If the implementation came out far longer than the problem requires, rewrite
+  it shorter before presenting it.
 - Keep edits scoped to the requested behavior and avoid unrelated refactors.
-- Before introducing either `unknown` or `any`, warn the user first, explain why it is needed and state how the value will be narrowed or contained.
-- Avoid `any` unless the value is genuinely unknown and narrowed immediately.
+  Every changed line should trace back to the request.
+- Do not "improve" adjacent code, comments, or formatting the request did not
+  touch. Match existing style even when you would write it differently.
+- Remove imports, variables, and functions that your own change orphaned.
+  Leave pre-existing dead code alone and mention it instead of deleting it.
+- Before introducing either `unknown` or `any`, warn the user first, explain why it is needed and state how the value will be narrowed or contained. This applies even when the value is genuinely unknown and narrowed immediately, which is the only case where `any` is acceptable at all.
 - Keep components, helpers, and tests close to the owning feature unless reuse across features is already clear.
 - Add comments only when they clarify non-obvious behavior.
 - Use ASCII in source unless the file already uses non-ASCII or product copy requires it.
@@ -68,11 +93,11 @@ contracts in each project's local `AGENTS.md`.
 - Before suggesting or creating a commit message, check the current active
   branch name.
 - Commit messages must be one concise line.
-- On global/default branches, suggested and actual commit messages should use:
-  `<type>(<optional scope>): <description>`
 - When the current active branch contains a ticket number, include it in the
   commit message:
   `<type>: <ticket> (<optional scope>) | <description>`
+- On any branch without a ticket number, including global/default branches,
+  use: `<type>(<optional scope>): <description>`
 - If there is no scope, omit the scope segment:
   `<type>: <ticket> | <description>`
 - Prefer `feat`, `fix`, `refactor`, `style`, `test`, `docs`, `build`, `ops`, or
