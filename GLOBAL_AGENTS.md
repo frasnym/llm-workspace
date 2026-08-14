@@ -60,6 +60,12 @@ optional.
 - For multi-step tasks, state a brief plan with a verification check per step,
   then loop until each check passes.
 
+## Tooling
+
+- If the Context7 MCP server is available, always use it for library/API
+  documentation, code generation, setup, or configuration steps without
+  needing to be asked explicitly.
+
 ## Code Changes
 
 - Prefer the repository's existing patterns, frameworks, helpers, components, and local APIs before introducing new abstractions.
