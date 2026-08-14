@@ -78,7 +78,15 @@ optional.
   Leave pre-existing dead code alone and mention it instead of deleting it.
 - Before introducing either `unknown` or `any`, warn the user first, explain why it is needed and state how the value will be narrowed or contained. This applies even when the value is genuinely unknown and narrowed immediately, which is the only case where `any` is acceptable at all.
 - Keep components, helpers, and tests close to the owning feature unless reuse across features is already clear.
-- Add comments only when they clarify non-obvious behavior.
+- Add comments only when they clarify non-obvious behavior. Before writing any
+  comment, ask: "is this useful to another engineer reading this code cold?" and
+  "does it explain something the code cannot say itself, or is it just for
+  show?" If either answer is no, do not write it.
+- Never narrate the change or the conversation in a comment (e.g.
+  `// added validation as requested`, `// new helper`, `// updated to handle X`,
+  `// removed old logic`). That belongs in the diff and the commit message, not
+  the source. The same applies to section-divider and restating comments that
+  repeat what the next line already says.
 - Use ASCII in source unless the file already uses non-ASCII or product copy requires it.
 
 ## Git And Change Hygiene
