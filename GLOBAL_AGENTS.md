@@ -14,7 +14,8 @@ optional.
   answer directly and concisely before changing code.
 - Implement requested changes directly when the request clearly asks for action.
 - Do not guess when the result affects behavior, data contracts, auth,
-  deployment, or user workflows. Verify from code/docs or ask.
+  deployment, or user workflows. Verify from code or docs first; ask only when
+  neither answers it.
 - State assumptions explicitly before implementing, and name what is unclear
   rather than guessing past it.
 - If a request has more than one reasonable interpretation, present them
@@ -64,7 +65,19 @@ optional.
 
 - If the Context7 MCP server is available, always use it for library/API
   documentation, code generation, setup, or configuration steps without
-  needing to be asked explicitly.
+  needing to be asked explicitly. See `rules/context7.md` for the lookup steps.
+- Fetch docs even when you think you know the answer. Training data lags
+  releases, and the failure mode is confidence, not doubt.
+- Never state a library's API signature, config key, CLI flag, or default value
+  from memory. Look it up or say you are unsure.
+- Stop and fetch docs when any of these happen, before writing more code:
+  - An attempt at a library, API, or CLI call fails and the fix is not obvious
+    from the error itself. Two variations of the same guess means you are
+    guessing.
+  - An error names a third-party symbol, flag, config key, or version.
+  - Observed behavior contradicts what you expected the library to do.
+- If docs are unavailable or do not answer it, say so explicitly and name the
+  assumption you are proceeding on. Do not present a guess as fact.
 
 ## Code Changes
 
