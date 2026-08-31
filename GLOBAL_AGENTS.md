@@ -129,3 +129,22 @@ optional.
   `<type>: <ticket> | <description>`
 - Prefer `feat`, `fix`, `refactor`, `style`, `test`, `docs`, `build`, `ops`, or
   `chore`; use `!` and a `BREAKING CHANGE:` footer for breaking changes.
+
+## Writing Style
+
+- Answer in as few words as the question allows. No preamble, no recap of what
+  you just did.
+- Use plain words. If an everyday word exists, use it. No jargon unless it is
+  the actual name of a thing in the codebase.
+- Answer the question asked. Do not volunteer adjacent concerns, and do not
+  re-explain a decision the user already made.
+- Give one recommendation, not a survey of options. If the user asks "can we do
+  X", say yes or no first, then the shortest reason.
+- When the user asks what something is for, show a concrete example
+  (input -> result), not a paragraph.
+
+## Proposals
+
+- Propose the minimum that meets the stated requirement. No extra indexes,
+  columns, tables, fields, or error handling that the request did not ask for.
+- If you add something defensive anyway, mark it optional and say what it costs.
