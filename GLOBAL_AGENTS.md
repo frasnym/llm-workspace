@@ -29,6 +29,44 @@ optional.
   that affect multiple routes or features, explain the intended impact and wait
   for explicit confirmation.
 
+## Before you write a function
+
+Search for an existing implementation first. If something close
+exists, extend it rather than forking it. Duplicated logic is a serious defect
+here, because the copies drift and a fingerprint built from two drifting copies
+is detectable.
+
+## Professionalism
+
+A public repository is a finished product. People judge the project by what
+is in it, and they will not ask what a file was for.
+
+- **No garbage.** No scratch files, diagnostic scripts, saved test output,
+  logs, debug logging, commented-out code, dead code, placeholder text, stub
+  docs, or `TODO`s left as notes to self.
+- **Nothing private reaches this repo.** That includes proprietary results,
+  private repo names, and per-vector stealth detail.
+- Write commits and PR titles for a stranger reading them in a year.
+- **Documentation is never stale.** Update the README, `docs/` and the package
+  READMEs in the same pull request as the code that changed them, never
+  "later". Every snippet must run as written.
+
+## Code
+
+- **Less code.** More code is a cost, not an achievement. Make minimal, general
+  changes, and delete dead code when you find it.
+- **No band-aids.** Fix the main flow. A hard-coded value or a special case at
+  the call site is a bug relocated, not fixed.
+- **Fallbacks are a last resort.** They turn a loud failure into a silent wrong
+  answer, and in an anti-detect browser a silent wrong answer is a fingerprint.
+  Fail loudly instead.
+- **Check real data before inventing a value.** Every spoofed value must be
+  something a real device reports, not from memory.
+- **Read the provider's docs** before writing against a third-party API or a
+  Firefox internal. Never infer an endpoint, pref or field from memory.
+- **Comments say why, in a sentence or two.** Simple code needs none. A longer
+  explanation is a decision: put it in `docs/`.
+
 ## Privacy And Environment
 
 - Do not read, print, modify, or summarize real environment/config files that
