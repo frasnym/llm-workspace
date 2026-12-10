@@ -1,0 +1,25 @@
+# Skill repos installed by install.sh.
+# One entry per line, whitespace separated:
+#   name <TAB> git-url [<TAB> ref] [<TAB> tool=value ...]
+#
+# ref: optional branch or tag to check out (default: repo default branch).
+#
+# tool=value overrides (default: auto):
+#   skills                 force plain skills-symlink install for that tool
+#   claude=<name>@<marketplace>   exact Claude plugin coordinate
+#   codex=<name>@<marketplace>    exact Codex plugin coordinate
+#   path=<subdir>          skill lives in this subdir of the cloned repo
+#                          (entry name becomes the link name; path entries
+#                          always use symlink install unless a tool
+#                          coordinate above forces native)
+#
+# With auto, a repo whose root carries .claude-plugin/, .codex-plugin/,
+# .opencode/ or .antigravity-plugin/ markers is installed through that
+# tool's native plugin mechanism; other repos are connected by symlinking
+# SKILL.md (repo root) or every skills/*/SKILL.md found in the clone.
+#
+# Add a skill by adding one line here.
+superpowers	https://github.com/obra/superpowers	claude=superpowers@claude-plugins-official
+ui-ux-pro-max	https://github.com/nextlevelbuilder/ui-ux-pro-max-skill	path=.claude/skills/ui-ux-pro-max
+ui-styling	https://github.com/nextlevelbuilder/ui-ux-pro-max-skill	path=.claude/skills/ui-styling
+design-taste-frontend	https://github.com/leonxlnx/taste-skill	path=skills/taste-skill
