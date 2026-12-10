@@ -28,6 +28,7 @@ optional.
 - Before editing shared shell, layout, global style, or shared helper modules
   that affect multiple routes or features, explain the intended impact and wait
   for explicit confirmation.
+- Differentiate between question and execution. Answer question directly with proved answer.
 
 ## Before you write a function
 
