@@ -1,0 +1,9 @@
+# Secrets and local-only config
+.env*
+.claude/settings.local.json
+
+# Installer backups
+*.bak.*
+
+# OS junk
+.DS_Store
