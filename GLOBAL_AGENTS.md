@@ -34,8 +34,7 @@ optional.
 
 Search for an existing implementation first. If something close
 exists, extend it rather than forking it. Duplicated logic is a serious defect
-here, because the copies drift and a fingerprint built from two drifting copies
-is detectable.
+here, because the copies drift.
 
 ## Professionalism
 
@@ -45,8 +44,8 @@ is in it, and they will not ask what a file was for.
 - **No garbage.** No scratch files, diagnostic scripts, saved test output,
   logs, debug logging, commented-out code, dead code, placeholder text, stub
   docs, or `TODO`s left as notes to self.
-- **Nothing private reaches this repo.** That includes proprietary results,
-  private repo names, and per-vector stealth detail.
+- **Nothing private reaches this repo.** That includes proprietary results
+  and private repo names.
 - Write commits and PR titles for a stranger reading them in a year.
 - **Documentation is never stale.** Update the README, `docs/` and the package
   READMEs in the same pull request as the code that changed them, never
@@ -59,8 +58,7 @@ is in it, and they will not ask what a file was for.
 - **No band-aids.** Fix the main flow. A hard-coded value or a special case at
   the call site is a bug relocated, not fixed.
 - **Fallbacks are a last resort.** They turn a loud failure into a silent wrong
-  answer, and in an anti-detect browser a silent wrong answer is a fingerprint.
-  Fail loudly instead.
+  answer. Fail loudly instead.
 - **Check real data before inventing a value.** Every spoofed value must be
   something a real device reports, not from memory.
 - **Read the provider's docs** before writing against a third-party API or a
