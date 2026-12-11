@@ -6,8 +6,11 @@ Global agent configuration, installable on any machine with one command:
 - Skill repos defined in `skills.txt`, cloned into a managed store, then
   connected to each tool — through the tool's native plugin mechanism when
   the repo is a plugin pack, otherwise by symlinking its skills.
+- The [spec-kit](https://github.com/github/spec-kit) CLI (`specify`),
+  installed with `uv`.
 
-Only tools already installed can be selected. Tool binaries are never installed.
+Only AI tools already installed can be selected; their binaries are never
+installed.
 
 ## Quick start
 
@@ -25,7 +28,9 @@ cd llm-workspace
 ./install.sh --claude --opencode
 ```
 
-Requirements: `bash` and `git`. `python3` is used only to merge OpenCode's
+Requirements: `bash`, `git` and [`uv`](https://docs.astral.sh/uv/) (for
+`specify`; without it everything else installs and the run exits non-zero).
+`python3` is used only to merge OpenCode's
 plugin config safely; without it, that one step falls back gracefully
 (see below).
 
@@ -37,7 +42,7 @@ plugin config safely; without it, that one step falls back gracefully
 | `--all` | All detected tools |
 | _(no tool flags, terminal)_ | Interactive picker |
 | _(no tool flags, non-terminal)_ | All detected tools |
-| `--update` | `git pull --ff-only` this repo and every skill repo, then re-connect |
+| `--update` | `git pull --ff-only` this repo and every skill repo, re-connect, and upgrade `specify` |
 | `--dry-run` | Print every action; change nothing |
 | `-h`, `--help` | Show help |
 
@@ -94,6 +99,18 @@ some-pack	https://github.com/you/some-pack	v1.2.0
 other-pack	https://github.com/you/other-pack	main	claude=skills
 ```
 
+## spec-kit
+
+`specify` is installed once per machine, but spec-kit's commands and templates
+live in each project. In a repo where you want spec-driven development, run:
+
+```bash
+specify init --here --integration claude   # or codex, opencode, agy
+```
+
+If your shell cannot find `specify`, run `uv tool update-shell` and open a new
+terminal.
+
 ## How per-tool install works
 
 After cloning a repo to the store, the installer looks for per-tool markers
@@ -134,7 +151,7 @@ OpenCode by removing and re-adding its spec, Antigravity by re-running
 
 ```bash
 ./install.sh --update            # all detected tools
-./install.sh --update --claude   # just one tool's links + plugins
+./install.sh --update --claude   # one tool's links + plugins, and specify
 ./install.sh --update --dry-run  # preview
 ```
 

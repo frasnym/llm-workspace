@@ -5,8 +5,9 @@
 # global instructions file, and installs the skill repos defined in
 # skills.txt: cloned into a managed store, then connected to each tool
 # either natively (plugin packs with per-tool markers) or by symlink.
+# Also installs the spec-kit CLI (specify) with uv.
 #
-# Only tools already installed on this machine can be selected; tool
+# Only tools already installed on this machine can be selected; their
 # binaries are never installed.
 #
 # Usage:
@@ -35,8 +36,9 @@ usage() {
   cat <<'EOF'
 llm-workspace installer
 
-Links GLOBAL_AGENTS.md into each selected tool's global instructions and
-installs the skill repos from skills.txt (see that file for the format).
+Links GLOBAL_AGENTS.md into each selected tool's global instructions,
+installs the skill repos from skills.txt (see that file for the format),
+and installs the spec-kit CLI (specify) with uv.
 
 Usage:
   ./install.sh [options]
@@ -49,12 +51,13 @@ Options:
   --agy          Antigravity CLI  (only if installed)
   --all          All detected tools (default when no tool is selected
                  and stdin is not a terminal)
-  --update       Pull this repo and every skill repo, then re-connect
+  --update       Pull this repo and every skill repo, re-connect, and
+                 upgrade specify
   --dry-run      Print what would happen; change nothing
   -h, --help     Show this help
 
 With no tool selected on a terminal, you get an interactive picker.
-Uninstalled tools are skipped with a warning; binaries are never installed.
+Uninstalled tools are skipped with a warning; their binaries are never installed.
 
 Existing files in the way are moved to <path>.bak.<timestamp>, never deleted.
 EOF
@@ -604,6 +607,29 @@ EOF
   done < "$CLONE_DIR/skills.txt"
 }
 
+# ---------- spec-kit ----------
+
+install_specify() {
+  if [ "$DRY_RUN" = "1" ]; then
+    info "  would run: uv tool install specify-cli"
+    [ "$MODE" = "update" ] && info "  would run: uv tool upgrade specify-cli"
+    return 0
+  fi
+  if ! command -v uv >/dev/null 2>&1; then
+    warn "uv not found; install it (https://docs.astral.sh/uv/) to get specify"
+    record_failure "specify: uv not found"
+    return 1
+  fi
+  if run_cap uv tool install specify-cli &&
+    { [ "$MODE" != "update" ] || run_cap uv tool upgrade specify-cli; }; then
+    info "  specify ready (run in a repo: specify init --here --integration <tool>)"
+    return 0
+  fi
+  show_cap
+  record_failure "specify: uv failed"
+  return 1
+}
+
 # ---------- tool selection ----------
 
 select_tools() {
@@ -803,6 +829,8 @@ main() {
     warn "skills.txt not found in $CLONE_DIR -- skipping skills"
     record_failure "skills.txt missing in clone"
   fi
+
+  install_specify
 
   info "---"
   if [ "$DRY_RUN" = "1" ]; then

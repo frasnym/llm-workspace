@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Sandbox tests for install.sh. Run: bash tests/install.test.sh
-# Everything runs under a temp HOME with stub claude/codex/opencode/agy
+# Everything runs under a temp HOME with stub claude/codex/opencode/agy/uv
 # binaries (the real CLIs would mutate real user config). Skill repos are
 # local git fixtures cloned via file:// URLs. Assertions check real
 # filesystem effects: symlinks, backups, written config, exit codes.
@@ -111,6 +111,7 @@ fresh_sandbox() {
   make_stub "$T_BIN" codex
   make_stub "$T_BIN" opencode
   make_stub "$T_BIN" agy
+  make_stub "$T_BIN" uv
 }
 
 run_installer() {
@@ -338,6 +339,30 @@ case_shipped_manifest() {
   a_contains "shipped manifest lists design-taste-frontend" "$REPO_ROOT/skills.txt" "leonxlnx/taste-skill"
 }
 
+case_specify() {
+  fresh_sandbox specify
+  manifest_plain_only
+  run_installer --claude --dry-run
+  a_exit "dry-run exits 0" "$LAST_EXIT" 0
+  a_not_contains "dry-run does not call uv" "$T_LOG" "uv tool"
+  run_installer --claude
+  a_exit "install exits 0" "$LAST_EXIT" 0
+  a_contains "specify installed" "$T_LOG" "uv tool install specify-cli"
+  run_installer --update --claude
+  a_exit "update exits 0" "$LAST_EXIT" 0
+  a_contains "specify upgraded" "$T_LOG" "uv tool upgrade specify-cli"
+}
+
+case_specify_without_uv() {
+  fresh_sandbox nouv
+  manifest_plain_only
+  rm -f "$T_BIN/uv"
+  SAFE_PATH=/usr/bin:/bin run_installer --claude
+  a_exit_nonzero "missing uv reported via exit code" "$LAST_EXIT"
+  a_contains "warning names uv" "$T_OUT" "uv not found"
+  a_symlink_to "rest still installed" "$T_HOME/.claude/skills/plain" "$(store_path plain)"
+}
+
 # ---------- runner ----------
 run_case() {
   CASE_FAIL=0
@@ -366,6 +391,8 @@ run_case case_bad_entry_isolated
 run_case case_update_prunes
 run_case case_bootstrap
 run_case case_shipped_manifest
+run_case case_specify
+run_case case_specify_without_uv
 
 echo "---"
 echo "$PASS_COUNT passed, $FAIL_COUNT failed"
