@@ -8,6 +8,18 @@ The collaboration and planning rules bias toward caution over speed. Scale them
 to the size of the task. The privacy, verification, and git rules are not
 optional.
 
+## Core Principles (KISS, YAGNI, DRY)
+
+- **KISS (Keep It Simple, Stupid):** Prefer straightforward control flow, flat
+  structures, and obvious names over clever patterns or deep indirection. If a
+  simpler approach solves the problem cleanly, use it.
+- **YAGNI (You Aren't Gonna Need It):** Build only what is required right now.
+  Do not add speculative flags, extension points, interfaces, config options, or
+  abstractions for hypothetical future requirements.
+- **DRY (Don't Repeat Yourself):** Avoid duplicating business logic, rules, or
+  knowledge. Extract shared logic once a pattern actually repeats; do not
+  prematurely abstract two loosely similar blocks.
+
 ## Collaboration
 
 - When the user asks a question, asks for advice, or asks "what do you think",
